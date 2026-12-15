@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tides — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span class="logo-ring"></span><span class="logo-ring twin"></span></div>
+      <div class="brand-text">
+        <h1>TWIN TIDES</h1>
+        <p id="level-name">Harbor Dawn</p>
+      </div>
+    </div>
+
+    <div id="counter" title="Differences still hiding">
+      <span id="counter-num">5</span>
+      <span id="counter-label">LEFT TO FIND</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>COMBO</label><strong id="combo">×1</strong></div>
+      <div class="stat"><label>MISTAKES</label><strong id="mistakes">· · ·</strong></div>
+      <div class="stat clock"><label>TIME</label><strong id="clock">2:00</strong></div>
+    </div>
+
+    <nav class="hud-buttons">
+      <button id="btn-hint" title="Hint (H) — costs 75 points">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-loupe" title="Magnifier (M)" aria-pressed="true">🔍 Loupe</button>
+      <button id="btn-sound" title="Sound on/off" aria-pressed="true">🔊</button>
+      <button id="btn-pause" title="Pause (P)">⏸</button>
+      <button id="btn-restart" title="Restart level (R)">↺</button>
+      <button id="btn-levels" title="Choose a scene">Scenes</button>
+    </nav>
+  </header>
+
+  <div id="timer-track"><div id="timer-bar"></div></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="900" height="840"></canvas>
+      <figcaption class="panel-tag">ORIGINAL</figcaption>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="900" height="840"></canvas>
+      <figcaption class="panel-tag twin-tag">THE TWIN</figcaption>
+    </figure>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-card"></div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <footer id="foot">
+    <div id="pips" aria-label="Found progress"></div>
+    <p id="foot-hint">Click either picture where they differ · arrows + Enter also mark · <b>H</b> hint · <b>M</b> loupe · <b>P</b> pause</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
